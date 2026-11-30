@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports: 
+      - "3000:3000"
+
+    volumes: 
+      # sync source code with container
+      - .:/app
+
+      # keep container dependencies separate
+      - /app/node_modules
+
+      # keep next.js generated files inside Docker
+      - /app/.next
+
+    command: npm run deev -- --hostname 0.0.0.0

@@ -1,4 +1,4 @@
-import ProtectedRoute from '@/shared/lib/utils/ProtectedRoute'
+import ProtectedRoute from '@/shared/utils/ProtectedRoute';
 import React from 'react'
 
 export default function CollectionDetail() {

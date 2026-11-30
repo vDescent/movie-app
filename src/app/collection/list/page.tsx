@@ -1,5 +1,5 @@
 "use client"
-import ProtectedRoute from '@/shared/lib/utils/ProtectedRoute'
+import ProtectedRoute from '@/shared/utils/ProtectedRoute';
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { auth, db } from '@/lib/firebase/Init' 
@@ -82,6 +82,7 @@ export default function CollectionList() {
         return;
       }
 
+      // error docker
       const collectionDocRef = doc(
         db,"users", user?.uid, "movie-collection", id
       );

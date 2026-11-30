@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react'
 import { db } from '@/lib/firebase/Init';
 import { setDoc, addDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
-import ProtectedRoute from '@/shared/lib/utils/ProtectedRoute';
+import ProtectedRoute from '@/shared/utils/ProtectedRoute';
 // CRD no update
 
 interface Movie {
