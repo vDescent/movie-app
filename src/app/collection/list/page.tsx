@@ -89,7 +89,7 @@ export default function CollectionList() {
 
       // error docker
       const collectionDocRef = doc(
-        db,"users", user?.uid, "movie-collection", id
+        db,"users", user.uid, "movie-collection", id
       );
 
       await updateDoc(collectionDocRef, {
