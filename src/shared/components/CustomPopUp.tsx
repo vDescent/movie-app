@@ -1,6 +1,11 @@
 import Link from "next/link"
 
-export default function CustomPopUp({customTitle, customInfo}) {
+interface CustomPopUpProps {
+  customTitle: string;
+  customInfo: string;
+}
+
+export default function CustomPopUp({customTitle, customInfo}: CustomPopUpProps) {
   return (
     <div className="fixed inset-0 flex items-center justify-center">
 
