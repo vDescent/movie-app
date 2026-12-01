@@ -16,7 +16,7 @@ export default function Register() {
                 <CustomPopUp customTitle="Alert" customInfo="Your registration is success, please login"/>
             )}
             <div className='flex flex-col gap-4 bg-surface hover:bg-surface-hover p-10 border-primary-text border-1 rounded-xl'>
-                <h1 className='text-2xl font-bold text-primary-text self-center'>MyMovie</h1>
+                <h1 className='text-2xl font-bold text-primary-text self-center'>WatchVault</h1>
                 {/* <p className='text-primary-text self-center'>Collection of your favorite movie</p> */}
                 <h1 className='text-2xl font-bold text-primary-text self-center'>Register</h1>
                 <div>

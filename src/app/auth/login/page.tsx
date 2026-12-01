@@ -8,7 +8,7 @@ export default function LoginPage() {
     return (
             <div className='flex justify-center items-center flex-col min-h-screen'>
                 <div className='flex flex-col gap-4 bg-surface hover:bg-surface-hover p-10 border-primary-text border-1 rounded-xl'>
-                    <h1 className='text-2xl self-center text-primary-text font-bold'>MyMovie</h1>
+                    <h1 className='text-2xl self-center text-primary-text font-bold'>WatchVault</h1>
                     <h1 className='text-2xl self-center text-primary-text font-bold'>Login</h1>
                     <div>
                         <input className='bg-background text-primary-text p-2 pl-4 placeholder-primary-text border-border border-1 rounded-lg w-full'
