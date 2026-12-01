@@ -16,7 +16,7 @@ export default function ProtectedRoute({children}:ProtectedRouteProps){
     useEffect(()=>{
         const unsubscribe = onAuthStateChanged(auth, (user) =>{
             if(!user){
-                router.replace("/pages/auth/login");
+                router.replace("/auth/login");
             } else {
                 setLoading(false);
             }

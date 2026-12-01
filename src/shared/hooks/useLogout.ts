@@ -10,7 +10,7 @@ export default function useLogout(){
         try{
             await HandleAuthLogout();
             console.log(`Logout success`);
-            router.replace("/pages/auth/login");
+            router.replace("/auth/login");
         } catch (error){
             console.error(`Logout Failed:`, error);
         }

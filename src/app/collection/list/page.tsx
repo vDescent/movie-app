@@ -1,9 +1,9 @@
 "use client"
 import ProtectedRoute from '@/shared/utils/ProtectedRoute';
-import React from 'react'
+// import React from 'react'
 import { useState, useEffect } from 'react'
 import { auth, db } from '@/lib/firebase/Init' 
-import { collection, addDoc, serverTimestamp, getDocs, deleteDoc } from 'firebase/firestore'
+import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { updateDoc, doc } from 'firebase/firestore'
 

@@ -33,9 +33,9 @@ export default function Home() {
           <p className="text-primary-text">Bulk movie via checkbox, and add to collection, then there is a modal to select what collection that user has, if user dont have collection yet in that modal user can create collection.</p>
           <p className="text-primary-text">But feature to create Collection is available either user have collection or not</p>
           <button onClick={useLogout()} className="cursor-pointer">Logout</button>
-          <Link href='pages/collection/detail'>/collection/detail</Link>
-          <Link href='pages/collection/list'>/collection/list</Link>
-          <Link href='pages/details'>/details</Link>
+          <Link href='/collection/detail'>/collection/detail</Link>
+          <Link href='/collection/list'>/collection/list</Link>
+          <Link href='/details'>/details</Link>
         {/* </main> */}
       </div>
     </ProtectedRoute>
