@@ -1,7 +1,9 @@
 import {doc, getDoc} from "firebase/firestore";
 import {auth, db} from "../../lib/firebase/Init";
 
-export default async function GetUserName(uid:string){
+// lint
+// export default async function GetUserName(uid:string){
+export default async function GetUserName(){
     const user = auth.currentUser;
 
     if(!user){

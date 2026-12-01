@@ -2,7 +2,11 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
+      # Development dockerfile
+      dockerfile: Dockerfile.dev
+      
+      # Production dockerfile
+      # dockerfile: Dockerfile
     ports: 
       - "3000:3000"
 
@@ -16,4 +20,4 @@ services:
       # keep next.js generated files inside Docker
       - /app/.next
 
-    command: npm run deev -- --hostname 0.0.0.0
+    command: npm run dev -- --hostname 0.0.0.0

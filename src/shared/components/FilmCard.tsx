@@ -1,9 +1,10 @@
 
 import Image from "next/image"
 import StarIcon from "./icon/StarIcon"
-import GetMovieRating from "../services/GetMovieRating";
-import GetFilmCardData from "../services/GetFilmCardData";
-import useFilmCardData from "../hooks/useFilmData";
+// eslint
+// import GetMovieRating from "../services/GetMovieRating";
+// import GetFilmCardData from "../services/GetFilmCardData";
+// import useFilmCardData from "../hooks/useFilmData";
 
 export default function FilmCard() {
 

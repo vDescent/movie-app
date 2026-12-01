@@ -1,8 +1,9 @@
 "use client"
 import React, {useEffect, useState} from 'react'
 import { db } from '@/lib/firebase/Init';
-import { setDoc, addDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
+import { setDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
 import ProtectedRoute from '@/shared/utils/ProtectedRoute';
+import Image from 'next/image';
 // CRD no update
 
 interface Movie {
@@ -16,8 +17,8 @@ interface Movie {
   actors: string;
   plot: string;
   image: string;
-  firstAddedOn?: any;
-  lastUpdateOn?: any;
+  firstAddedOn?: string;
+  lastUpdateOn?: string;
 }
 
 interface SearchMovie {
@@ -49,25 +50,30 @@ export default function AdminPage() {
 
   useEffect(()=>{
     if(keyword.trim() === ""){
-      setMovies([]);
+      // setMovies([]);
       return;
     }
 
     const timer = setTimeout(async () =>{
-      const res = await fetch(`https://www.omdbapi.com/?apikey=${apiKey}&s=${keyword}`);
-
-      const data = await res.json();
-
-      if(data.Response === "True"){
-        setMovies(data.Search);
-      } else {
+      try{
+        const res = await fetch(`https://www.omdbapi.com/?apikey=${apiKey}&s=${keyword}`);
+  
+        const data = await res.json();
+  
+        if(data.Response === "True"){
+          setMovies(data.Search);
+        } else {
+          setMovies([]);
+        }
+      } catch (error){
+        console.error(error);
         setMovies([]);
       }
       // debounce 1000ms
     }, 1500);
 
     return ()=> clearTimeout(timer);
-  }, [keyword]);
+  }, [keyword, apiKey]);
 
   useEffect(()=>{
     const q = query(
@@ -167,11 +173,11 @@ export default function AdminPage() {
       <div>
         <h1 className='text-4xl'>Add Movie</h1>
         <h2>Search Movie You Want To Add: </h2>
-        <input type="text" className='bg-amber-200' placeholder='ex: batman' value={keyword} onChange={(e)=> setKeyword(e.target.value)}/>
+        <input type="text" className='bg-amber-200 text-black' placeholder='ex: batman' value={keyword} onChange={(e)=> setKeyword(e.target.value)}/>
         <div className='mt-4'>
           {movies.map((movie)=>(
             <div key={movie.imdbID} onClick={()=> handleSelectMovie(movie.imdbID)} className='cursor-pointer border p-2 hover:bg-gray-200'>
-              <img src={movie.Poster} alt={movie.Title} width={100} />
+              <Image src={movie.Poster} alt={movie.Title} width={100} height={100} />
               <p>{movie.Title}</p>
               {/* link ke fetch detail movie */}
             </div>
@@ -203,7 +209,7 @@ export default function AdminPage() {
         <div className='grid gap-4 mt-4'>
           {movieList.map((movie) =>(
             <div key={movie.id} className='border p-3 rounded flex gap-3 items-center'>
-              <img src={movie.image} alt={movie.title} width={100} />
+              <Image src={movie.image} alt={movie.title} width={100} height={100} />
               <div>
                 <h2 className='font-bold'>{movie.title}</h2>
                 <p>Duration : {movie.duration}</p>

@@ -6,8 +6,10 @@ import CustomPopUp from '@/shared/components/CustomPopUp';
 
 export default function Register() {
 
-    const { name, email, password, confirmPassword, validateErrors, showSuccessPopUp, isLoading, setName, setEmail, setPassword, setConfirmPassword, setShowSuccessPopUp,handleRegister} = useRegister();
-
+    // eslint disable
+    // const { name, email, password, confirmPassword, validateErrors, showSuccessPopUp, isLoading, setName, setEmail, setPassword, setConfirmPassword, setShowSuccessPopUp,handleRegister} = useRegister();
+    const { name, email, password, confirmPassword, validateErrors, showSuccessPopUp, isLoading, setName, setEmail, setPassword, setConfirmPassword, handleRegister} = useRegister();
+    
     return (    
         <div  className='flex justify-center items-center flex-col min-h-screen'>
             {showSuccessPopUp &&(

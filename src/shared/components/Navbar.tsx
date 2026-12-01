@@ -17,7 +17,7 @@ export default function Navbar() {
         <div className='flex flex-row justify-around gap-30 items-center mr-10'>
             {/* leave 2 for now, i cant add it later */}
             <Link href='/' className='text-primary-text font-medium text-xl hover:text-accent'>Home</Link>
-            <Link href='/collection' className='text-primary-text font-medium text-xl hover:text-accent'>Collection</Link>
+            <Link href='/collection/list' className='text-primary-text font-medium text-xl hover:text-accent'>Collection</Link>
                 {/* <Image src="/img/logout_icon.svg" alt='Logout' width={20} height={20}/> */}
                 <Link href='/collection' className='flex flex-row gap-1 items-center text-primary-text font-medium text-xl hover:text-negative-text-hover'>
                 <LogoutIcon/>

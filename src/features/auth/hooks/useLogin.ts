@@ -4,6 +4,7 @@ import { useState } from "react";
 import { validateLoginForm } from "../validation/loginValidation";
 import { loginUser } from "../services/loginUser";
 import { useRouter } from "next/navigation";
+import { FirebaseError } from "firebase/app";
 
 export function useLogin(){
     const router = useRouter();
@@ -40,8 +41,9 @@ export function useLogin(){
             // alert('Login success');
 
             router.push('/');
-        } catch (error: any){
-            if(error.code === 'auth/invalid-credential'){
+        // eslint
+        } catch (error : unknown) {
+            if(error instanceof FirebaseError && error.code === 'auth/invalid-credential'){
                 setAuthError('Email atau password salah');
             } else {
                 setAuthError('Terjadi kesalahan. Silahkan coba lagi.');

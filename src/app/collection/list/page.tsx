@@ -105,13 +105,14 @@ export default function CollectionList() {
     }
   }
 
-  const handleRemove = async (id: string)=>{
-    try{
+  // eslint
+  // const handleRemove = async (id: string)=>{
+  //   try{
 
-    } catch{
+  //   } catch{
 
-    }
-  }
+  //   }
+  // }
 
   useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (user)=>{

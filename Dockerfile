@@ -20,7 +20,7 @@ RUN npm run build
 EXPOSE 3000
 
 # 8. Start Next.js in prod mode
-# CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start"]
 
 # 8. Start Next.js in dev mode
-CMD ["npm", "run", "dev"]
+# CMD ["npm", "run", "dev"]
