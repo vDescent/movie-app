@@ -77,6 +77,11 @@ export default function CollectionList() {
     try{
       const user = auth.currentUser;
 
+      if(!user){
+        alert("User not login yet");
+        return;
+      }
+
       if(!editingName.trim()){
         alert("Collection name cannot be empty");
         return;
