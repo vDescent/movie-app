@@ -3,7 +3,7 @@ import {auth, db} from "../../lib/firebase/Init";
 
 // lint
 // export default async function GetUserName(uid:string){
-export default async function GetUserName(){
+export default async function GetUserName(uid: string){
     const user = auth.currentUser;
 
     if(!user){
