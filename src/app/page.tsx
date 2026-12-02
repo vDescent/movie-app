@@ -9,18 +9,19 @@ import useLogout from "@/shared/hooks/useLogout";
 import useUserName from "@/shared/hooks/useUsername";
 import MagnifierIcon from "@/shared/components/icon/MagnifierIcon";
 import FilmCard from "@/shared/components/FilmCard";
-import { getAllFilm } from "@/shared/services/GetAllFilm";
+import { getAllFilmForFilmCard } from "@/shared/services/GetAllFilmForFilmCard";
 import { useEffect, useState } from "react";
+import { FilmCardType } from "@/shared/types/FilmCardType";
 
 export default function Home() {
   const {name, loading} = useUserName();
-  const [movies, setMovies] = useState<object[]>([]);
+  const [movies, setMovies] = useState<FilmCardType[]>([]);
   const [loadingMovies, setLoadingMovies] = useState(true);
 
   useEffect(()=>{
     async function fetchMovies(){
       try{
-        const movieData: object[] = await getAllFilm();
+        const movieData: FilmCardType[] = await getAllFilmForFilmCard();
 
         setMovies(movieData);
       } catch (error){
@@ -52,7 +53,11 @@ export default function Home() {
           </div>
 
           
-          <FilmCard/>
+          {movies.map((movie) => 
+            <FilmCard 
+              key={movie.imdbID}
+              {...movie}/>
+          )}
 
           <p className="text-primary-text">10 Movies and pagination</p>
           <p className="text-primary-text">Bulk movie via checkbox, and add to collection, then there is a modal to select what collection that user has, if user dont have collection yet in that modal user can create collection.</p>

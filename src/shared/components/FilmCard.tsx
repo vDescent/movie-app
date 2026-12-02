@@ -1,12 +1,14 @@
 
 import Image from "next/image"
 import StarIcon from "./icon/StarIcon"
+import { FilmCardType } from "../types/FilmCardType"
+
 // eslint
 // import GetMovieRating from "../services/GetMovieRating";
 // import GetFilmCardData from "../services/GetFilmCardData";
 // import useFilmCardData from "../hooks/useFilmData";
 
-export default function FilmCard() {
+export default function FilmCard({ image, rating, title}:FilmCardType) {
 
   // useFilmCardData();
 
@@ -20,20 +22,20 @@ export default function FilmCard() {
         <div className="m-2 absolute gap-2 backdrop-blur-sm bg-background/60 p-1 rounded-xl border-2 border-accent">
           <div className="flex gap-1">
             <StarIcon classname="text-accent h-6 w-6"/>
-            <p className="text-primary-text font-bold">9.2</p>
+            <p className="text-primary-text font-bold">{rating}</p>
           </div>
         </div>
  
         <Image 
-          src="https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UY562_CR8,0,380,562_.jpg"
-          alt="test picture"
+          src={image}
+          alt="Movies image"
           width={300}
           height={400}
           // loading="eager"
           className="rounded-xl"
         />
 
-        <h1 className="text-primary-text text-xl py-4 font-semibold">The Godfather</h1>
+        <h1 className="text-primary-text text-xl py-4 font-semibold">{title}</h1>
         <button className="bg-primary-text text-background p-2 rounded-xl
         hover:bg-accent hover:cursor-pointer hover:text-primary-text">Add To Collection</button>
     </div>
