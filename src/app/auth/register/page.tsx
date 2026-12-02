@@ -1,9 +1,9 @@
 'use client';
 
+import RegisterPage from "@/features/auth/components/RegisterPage";
 // import Link from 'next/link';
 // import { useRegister } from '../../../features/auth/hooks/useRegister';
 // import CustomPopUp from '@/shared/components/CustomPopUp';
-import RegisterPage from "@/features/auth/components/RegisterPage";
 
 export default function Register() {
 

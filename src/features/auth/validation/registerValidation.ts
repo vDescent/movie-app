@@ -30,11 +30,11 @@ export function validateRegisterForm(
 
     if(form.email === ''){
         errors.email = 'This field must be filled';
-    } else if(form.email.length < 8){
-        errors.email = 'Email must be more than 8 letters';
+    } else if(form.email.split('@')[0].length < 6){
+        errors.email = 'Email (before @) must be more than 6 letters';
     } else if(!form.email.includes('@')){
         errors.email = 'This section must contain @ ex: example@gmail.com'
-    }
+    } 
 
     if(form.password === ''){
         errors.password = 'This field must be filled';

@@ -1,9 +1,10 @@
+// import CustomPopUp from '@/shared/components/CustomPopUp';
+// import Link from 'next/link';
 'use client';
 
-import Link from 'next/link';
+import LoadingSpinner from '@/shared/components/LoadingSpinner';
 import { useRegister } from '../../../features/auth/hooks/useRegister';
 import { useRouter } from 'next/navigation';
-import CustomPopUp from '@/shared/components/CustomPopUp';
 
 export default function RegisterPage() {
 
@@ -13,10 +14,7 @@ export default function RegisterPage() {
     const router = useRouter();
     
     return (    
-        <div  className='flex justify-center items-center flex-col min-h-screen'>
-            {/* {showSuccessPopUp &&(
-                <CustomPopUp customTitle="Alert" customInfo="Your registration is success, please login"/>
-            )} */}
+        <div  className='flex justify-center items-center flex-col min-h-screen m-2'>
             <div className='flex flex-col gap-4 bg-surface hover:bg-surface-hover p-10 border-primary-text border-1 rounded-xl'>
                 <h1 className='text-2xl font-bold text-primary-text self-center'>WatchVault</h1>
                 {/* <p className='text-primary-text self-center'>Collection of your favorite movie</p> */}
@@ -61,9 +59,14 @@ export default function RegisterPage() {
                 className='bg-primary-text text-background rounded-xl font-thin w-full p-2 self-center hover:bg-accent hover:cursor-pointer hover:text-primary-text hover:border-primary-text disabled:opacity-50 disabled:cursor-not-allowed'
                 disabled={isLoading}
                 onClick={handleRegister}>Register</button>
-                <p className='text-primary-text'>Already have account ? <button className='text-accent hover:text-positive-text-hover hover:cursor-pointer' onClick={()=> router.replace('/auth/login')} >Go to Login Page</button></p>
+                <p className='text-primary-text text-center'>Already have account ? <button className='text-accent hover:text-positive-text-hover hover:cursor-pointer' onClick={()=> router.replace('/auth/login')} >Go to Login Page</button></p>
             </div>
-            {/* <button onClick={goToLogin}>Go to login</button> */}
+            
+            {isLoading &&(
+                <div className='fixed inset-0 bg-black/50 z-50 flex justify-center items-center'>
+                    <LoadingSpinner/>
+                </div>
+            )}
         </div>
     )
 }
