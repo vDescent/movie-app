@@ -28,7 +28,7 @@ export default function FilmCard({ image, rating, title}:FilmCardType) {
           className="rounded-xl max-w-xl"
         />
 
-        <h1 className="text-primary-text text-xl py-4 font-semibold wrap-normal truncate">{title}</h1>
+        <h1 className="text-primary-text text-xl py-4 font-semibold wrap-normal text-center truncate">{title}</h1>
         <button className="bg-primary-text text-background p-2 rounded-xl
         hover:bg-accent hover:cursor-pointer hover:text-primary-text">Add To Collection</button>
     </div>
