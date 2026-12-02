@@ -1,9 +1,11 @@
 'use client'
 import { useLogin } from '../../../features/auth/hooks/useLogin'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation';
+// import Link from 'next/link'
 
 export default function LoginPage() {
     const { email, password, validateErrors, isLoading, authError, setEmail, setPassword, handleLogin} = useLogin();
+    const router = useRouter();
 
     return (
             <div className='flex justify-center items-center flex-col min-h-screen'>
@@ -36,7 +38,7 @@ export default function LoginPage() {
                     <button className='bg-primary-text text-background rounded-xl font-thin w-full p-2 self-center hover:bg-accent hover:cursor-pointer hover:border-primary-text hover:text-primary-text disabled:opacity-50 disabled:cursor-not-allowed'
                     disabled={isLoading}
                     onClick={handleLogin}>Login</button>
-                    <p>{"Don't have account ? "}<Link className='text-positive-text hover:text-positive-text-hover' href='/auth/register'>Go to Register Page</Link></p>
+                    <p>{"Don't have account ? "}<button className='text-accent hover:text-positive-text-hover hover:cursor-pointer' onClick={()=>router.replace('/auth/register')}>Go to Register Page</button></p>
                 </div>
                 {/* <button onClick={goToLogin}>Go to login</button> */}
             </div>

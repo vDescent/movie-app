@@ -19,7 +19,7 @@ export default function Navbar() {
             <Link href='/' className='text-primary-text font-medium text-xl hover:text-accent'>Home</Link>
             <Link href='/collection/list' className='text-primary-text font-medium text-xl hover:text-accent'>Collection</Link>
                 {/* <Image src="/img/logout_icon.svg" alt='Logout' width={20} height={20}/> */}
-                <Link href='/collection' className='flex flex-row gap-1 items-center text-primary-text font-medium text-xl hover:text-negative-text-hover'>
+                <Link href='/' className='flex flex-row gap-1 items-center text-primary-text font-medium text-xl hover:text-negative-text-hover'>
                 <LogoutIcon/>
                 <span onClick={useLogout()}>Logout</span>
                 </Link>
