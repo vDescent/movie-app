@@ -1,28 +1,30 @@
-type LoginForm = {
-    email: string;
-    password: string;
-}
+import { LoginFormType } from "@/shared/types/LoginFormType";
 
-export type LoginErrors = {
-    email: string;
-    password: string;
-}
+// type LoginForm = {
+//     email: string;
+//     password: string;
+// }
 
-export function validateLoginForm(form: LoginForm): LoginErrors{
-    const errors: LoginErrors = {
+// export type LoginErrors = {
+//     email: string; 
+//     password: string;
+// }
+
+export function validateLoginForm({email, password}: LoginFormType){
+    const errors: LoginFormType = {
         email:'',
         password:'',
     };
 
-    if(form.email === ''){
+    if(email === ''){
         errors.email = 'This field must be filled';
-    } else if(form.email.length < 8){
+    } else if(email.length < 8){
         errors.email = 'Email must be more than 8 letters';
-    } else if(!form.email.includes('@')){
+    } else if(!email.includes('@')){
         errors.email = 'This section must contain @ ex: example@gmail.com'
     }
 
-    if(form.password === ''){
+    if(password === ''){
         errors.password = 'This field must be filled';
     }
 
