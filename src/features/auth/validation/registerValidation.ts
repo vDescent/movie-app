@@ -1,54 +1,57 @@
-type RegisterForm = {
-    name: string;
-    email: string;
-    password: string;
-    confirmPassword: string
-};
+import { RegisterFormType } from "@/shared/types/RegisterFormType";
 
-export type RegisterErrors = {
-    name: string;
-    email: string;
-    password: string;
-    confirmPassword: string
-}
+// type RegisterForm = {
+//     name: string;
+//     email: string;
+//     password: string;
+//     confirmPassword: string
+// };
 
-export function validateRegisterForm(
-    form: RegisterForm
-): RegisterErrors{
-    const errors: RegisterErrors = {
+// export type RegisterErrors = {
+//     name: string;
+//     email: string;
+//     password: string;
+//     confirmPassword: string
+// }
+
+export function validateRegisterForm({name, email, password, confirmPassword}: RegisterFormType){
+    
+    const errors: RegisterFormType = {
         name: '',
         email: '',
-        password:'',
-        confirmPassword:'',
-    };
+        password: '',
+        confirmPassword: '',
+    }
 
-    if(form.name === ''){
+
+    if(name === ''){
         errors.name = 'This field must be filled';
-    } else if(form.name.length < 6){
+    } else if(name.length < 6){
         errors.name = 'Name must be more than 6 letters';
     }
 
-    if(form.email === ''){
+    if(email === ''){
         errors.email = 'This field must be filled';
-    } else if(form.email.split('@')[0].length < 6){
+    } else if(email.split('@')[0].length < 6){
         errors.email = 'Email (before @) must be more than 6 letters';
-    } else if(!form.email.includes('@')){
+    } else if(!email.includes('@')){
         errors.email = 'This section must contain @ ex: example@gmail.com'
     } 
 
-    if(form.password === ''){
+    if(password === ''){
         errors.password = 'This field must be filled';
-    } else if(form.password.length < 6){
+    } else if(password.length < 6){
         errors.password = 'Name must be more than 6 letters';
     }
 
-    if(form.confirmPassword === ''){
+    if(confirmPassword === ''){
         errors.confirmPassword = 'This field must be filled';
-    } else if(form.confirmPassword.length < 6){
+    } else if(confirmPassword.length < 6){
         errors.confirmPassword = 'Name must be more than 6 letters';
-    } else if(form.confirmPassword !== form.password){
+    } else if(confirmPassword !== password){
         errors.confirmPassword = 'Password and Confirm Password must be same'
     }
 
     return errors;
+
 }
