@@ -1,7 +1,7 @@
-"use client"
 // import Image from "next/image";
 // ini nanti bakalan jadi home protected route user and admin only, unauth gaboleh.
 // import app from "./firebase/Init";
+"use client"
 import ProtectedRoute from "@/shared/utils/ProtectedRoute";
 import Link from "next/link";
 import Navbar from "@/shared/components/Navbar";
@@ -9,9 +9,33 @@ import useLogout from "@/shared/hooks/useLogout";
 import useUserName from "@/shared/hooks/useUsername";
 import MagnifierIcon from "@/shared/components/icon/MagnifierIcon";
 import FilmCard from "@/shared/components/FilmCard";
+import { getAllFilm } from "@/shared/services/GetAllFilm";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const {name, loading} = useUserName();
+  const [movies, setMovies] = useState<object[]>([]);
+  const [loadingMovies, setLoadingMovies] = useState(true);
+
+  useEffect(()=>{
+    async function fetchMovies(){
+      try{
+        const movieData: object[] = await getAllFilm();
+
+        setMovies(movieData);
+      } catch (error){
+        console.error("Failed to fetch movies: ", error);
+      } finally { 
+        setLoadingMovies(false);
+      }
+    }
+
+    fetchMovies();
+  }, []);
+
+  console.log(movies);
+  
+  
 
   return (
     <ProtectedRoute>
@@ -27,6 +51,7 @@ export default function Home() {
             <input type="text" className="bg-surface text-primary-text rounded-md w-full py-2 pl-10 pr-4 outline-none" placeholder="Search Movies"/>
           </div>
 
+          
           <FilmCard/>
 
           <p className="text-primary-text">10 Movies and pagination</p>

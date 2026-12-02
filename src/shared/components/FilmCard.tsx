@@ -28,8 +28,8 @@ export default function FilmCard() {
           src="https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UY562_CR8,0,380,562_.jpg"
           alt="test picture"
           width={300}
-          height={300}
-
+          height={400}
+          // loading="eager"
           className="rounded-xl"
         />
 
