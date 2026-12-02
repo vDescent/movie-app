@@ -7,6 +7,7 @@ export const getAllFilmForFilmCard = async () => {
     const movieCollectionRef = collection(db, "movie-list");
     const movieSnapshot = await getDocs(movieCollectionRef);
     const movieData : FilmCardType[] = [];
+    // let i =0;
 
     movieSnapshot.forEach((doc) => {
       const { title, imdbID, image, rating } = doc.data();
@@ -17,9 +18,13 @@ export const getAllFilmForFilmCard = async () => {
         // ...doc.data()
         title, imdbID, image, rating
       });
+
+      // i++;
       
     });
-    console.log(`log movie data: `,movieData);
+    // console.log(`i:`,i);
+    
+    // console.log(`log movie data: `,movieData);
 
     return movieData;
   } catch (error) {

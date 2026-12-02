@@ -52,12 +52,14 @@ export default function Home() {
             <input type="text" className="bg-surface text-primary-text rounded-md w-full py-2 pl-10 pr-4 outline-none" placeholder="Search Movies"/>
           </div>
 
-          
-          {movies.map((movie) => 
-            <FilmCard 
-              key={movie.imdbID}
-              {...movie}/>
-          )}
+          <div className="flex flex-wrap gap-2 items-center justify-center">
+            {movies.map((movie) => 
+              <FilmCard 
+                key={movie.imdbID}
+                {...movie}/>
+            )}
+
+          </div>
 
           <p className="text-primary-text">10 Movies and pagination</p>
           <p className="text-primary-text">Bulk movie via checkbox, and add to collection, then there is a modal to select what collection that user has, if user dont have collection yet in that modal user can create collection.</p>

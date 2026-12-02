@@ -10,7 +10,7 @@ import { FilmCardType } from "../types/FilmCardType"
 
 export default function FilmCard({ image, rating, title}:FilmCardType) {
   return (
-    <div className="flex flex-col p-2 bg-surface gap-2 rounded-xl max-w-xs
+    <div className="flex flex-col p-2 bg-surface gap-2 rounded-xl max-w-xs 
     hover:bg-surface-hover">
         <div className="m-2 absolute gap-2 backdrop-blur-sm bg-background/60 p-1 rounded-xl border-2 border-accent">
           <div className="flex gap-1">
@@ -28,7 +28,7 @@ export default function FilmCard({ image, rating, title}:FilmCardType) {
           className="rounded-xl max-w-xl"
         />
 
-        <h1 className="text-primary-text text-xl py-4 font-semibold wrap-normal">{title}</h1>
+        <h1 className="text-primary-text text-xl py-4 font-semibold wrap-normal truncate">{title}</h1>
         <button className="bg-primary-text text-background p-2 rounded-xl
         hover:bg-accent hover:cursor-pointer hover:text-primary-text">Add To Collection</button>
     </div>
