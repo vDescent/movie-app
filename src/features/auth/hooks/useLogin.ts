@@ -40,7 +40,7 @@ export function useLogin(){
 
             // alert('Login success');
 
-            router.push('/');
+            router.replace('/');
         // eslint
         } catch (error : unknown) {
             if(error instanceof FirebaseError && error.code === 'auth/invalid-credential'){

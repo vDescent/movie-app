@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useRegister } from '../../../features/auth/hooks/useRegister';
+import { useRouter } from 'next/navigation';
 import CustomPopUp from '@/shared/components/CustomPopUp';
 
 export default function RegisterPage() {
@@ -9,6 +10,7 @@ export default function RegisterPage() {
     // eslint disable
     // const { name, email, password, confirmPassword, validateErrors, showSuccessPopUp, isLoading, setName, setEmail, setPassword, setConfirmPassword, setShowSuccessPopUp,handleRegister} = useRegister();
     const { name, email, password, confirmPassword, validateErrors, isLoading, setName, setEmail, setPassword, setConfirmPassword, handleRegister} = useRegister();
+    const router = useRouter();
     
     return (    
         <div  className='flex justify-center items-center flex-col min-h-screen'>
@@ -59,7 +61,7 @@ export default function RegisterPage() {
                 className='bg-primary-text text-background rounded-xl font-thin w-full p-2 self-center hover:bg-accent hover:cursor-pointer hover:text-primary-text hover:border-primary-text disabled:opacity-50 disabled:cursor-not-allowed'
                 disabled={isLoading}
                 onClick={handleRegister}>Register</button>
-                <p className='text-primary-text'>Already have account ? <Link className='text-accent hover:text-positive-text-hover' href='/auth/login'>Go to Login Page</Link></p>
+                <p className='text-primary-text'>Already have account ? <button className='text-accent hover:text-positive-text-hover hover:cursor-pointer' onClick={()=> router.replace('/auth/login')} >Go to Login Page</button></p>
             </div>
             {/* <button onClick={goToLogin}>Go to login</button> */}
         </div>

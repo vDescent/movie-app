@@ -1,7 +1,7 @@
 'use client'
 import { useLogin } from '../../../features/auth/hooks/useLogin'
-import { useRouter } from 'next/navigation';
 // import Link from 'next/link'
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
     const { email, password, validateErrors, isLoading, authError, setEmail, setPassword, handleLogin} = useLogin();
@@ -39,6 +39,7 @@ export default function LoginPage() {
                     disabled={isLoading}
                     onClick={handleLogin}>Login</button>
                     <p>{"Don't have account ? "}<button className='text-accent hover:text-positive-text-hover hover:cursor-pointer' onClick={()=>router.replace('/auth/register')}>Go to Register Page</button></p>
+
                 </div>
                 {/* <button onClick={goToLogin}>Go to login</button> */}
             </div>
