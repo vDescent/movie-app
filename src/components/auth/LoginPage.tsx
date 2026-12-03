@@ -1,6 +1,6 @@
 'use client'
-import LoadingSpinner from '@/shared/components/LoadingSpinner';
-import { useLogin } from '../../features/auth/hooks/useLogin'
+import LoadingSpinner from '../shared/LoadingSpinner';
+import { useLogin } from '@/hooks/auth/useLogin';
 import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {

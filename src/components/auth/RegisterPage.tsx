@@ -2,8 +2,8 @@
 // import Link from 'next/link';
 'use client';
 
-import LoadingSpinner from '@/shared/components/LoadingSpinner';
-import { useRegister } from '../../features/auth/hooks/useRegister';
+import LoadingSpinner from '../shared/LoadingSpinner';
+import { useRegister } from '@/hooks/auth/useRegister';
 import { useRouter } from 'next/navigation';
 
 export default function RegisterPage() {

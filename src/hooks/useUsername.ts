@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../lib/firebase/Init";
+import { auth } from "@/lib/firebase/Init";
 import GetUserName from "../services/GetUserName";
 
 export default function useUserName(){

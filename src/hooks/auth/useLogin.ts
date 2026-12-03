@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from "react";
-import { validateLoginForm } from "../validation/loginValidation";
-import { loginUser } from "../services/loginUser";
+import { validateLoginForm } from "@/validation/auth/loginValidation";
+import { loginUser } from "@/services/auth/loginUser";
 import { useRouter } from "next/navigation";
 import { FirebaseError } from "firebase/app";
 import { collection, doc, getDoc } from "firebase/firestore";

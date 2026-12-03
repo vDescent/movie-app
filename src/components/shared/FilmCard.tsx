@@ -4,8 +4,8 @@
 // import useFilmCardData from "../hooks/useFilmData";
 
 import Image from "next/image"
-import StarIcon from "./icon/StarIcon"
-import { FilmCardType } from "../types/film/FilmCardType"
+import StarIcon from "../icon/StarIcon"
+import { FilmCardType } from "../../types/film/FilmCardType"
 
 
 export default function FilmCard({ image, rating, title}:FilmCardType) {

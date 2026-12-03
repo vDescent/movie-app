@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import LogoutIcon from './icon/LogoutIcon'
-import useLogout from '../hooks/useLogout'
+import LogoutIcon from '../icon/LogoutIcon'
+import useLogout from '../../hooks/useLogout'
 
 export default function Navbar() {
     

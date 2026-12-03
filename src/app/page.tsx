@@ -4,11 +4,11 @@
 "use client"
 import ProtectedRoute from "@/utils/ProtectedRoute";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/shared/Navbar";
 import useLogout from "@/hooks/useLogout";
 import useUserName from "@/hooks/useUsername";
 import MagnifierIcon from "@/components/icon/MagnifierIcon";
-import FilmCard from "@/components/FilmCard";
+import FilmCard from "@/components/shared/FilmCard";
 import { getAllFilmForFilmCard } from "@/services/GetAllFilmForFilmCard";
 import { useEffect, useState } from "react";
 import { FilmCardType } from "@/types/film/FilmCardType";
