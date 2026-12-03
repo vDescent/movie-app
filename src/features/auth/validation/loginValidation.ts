@@ -22,6 +22,8 @@ export function validateLoginForm({email, password}: LoginFormType){
         errors.email = 'Email must be more than 8 letters';
     } else if(!email.includes('@')){
         errors.email = 'This section must contain @ ex: example@gmail.com'
+    } else if(email.split('@')[0].length < 6){
+        errors.email = 'Email (before @) must be more than 6 letters';
     }
 
     if(password === ''){

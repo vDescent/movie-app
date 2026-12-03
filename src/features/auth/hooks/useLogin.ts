@@ -5,6 +5,8 @@ import { validateLoginForm } from "../validation/loginValidation";
 import { loginUser } from "../services/loginUser";
 import { useRouter } from "next/navigation";
 import { FirebaseError } from "firebase/app";
+import { collection, doc, getDoc } from "firebase/firestore";
+import { db, auth } from "@/lib/firebase/Init";
 
 export function useLogin(){
     const router = useRouter();
@@ -40,13 +42,31 @@ export function useLogin(){
 
             // alert('Login success');
 
-            router.replace('/');
+            // bisa direfactor menjadi roleCheck.ts
+            const user = auth.currentUser;
+
+            if(!user){
+                throw new Error("User not found");
+            }
+
+            const userRef = doc(db, "users", user.uid);
+            const userSnapshot = await getDoc(userRef);
+
+            if(!userSnapshot.exists()){
+                throw new Error("User data not found");
+                // router.replace('/auth/login');
+            } else if(userSnapshot.data().role === 'admin'){
+                router.replace('/admin');
+            } else {
+                router.replace('/');
+            }
+
         // eslint
         } catch (error : unknown) {
             if(error instanceof FirebaseError && error.code === 'auth/invalid-credential'){
-                setAuthError('Email atau password salah');
+                setAuthError('Either email or password is invalid');
             } else {
-                setAuthError('Terjadi kesalahan. Silahkan coba lagi.');
+                setAuthError('Problems occured, please try again');
             }
             // console.error(error);
             
