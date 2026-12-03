@@ -1,4 +1,4 @@
-import RegisterPage from "@/features/auth/components/RegisterPage";
+import RegisterPage from "@/components/auth/RegisterPage";
 
 export const metadata = {
     title: 'Register | WatchVault',

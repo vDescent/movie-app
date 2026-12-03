@@ -1,6 +1,6 @@
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase/Init";
-import { FilmCardType } from "../types/FilmCardType";
+import { FilmCardType } from "../types/film/FilmCardType";
 
 export const getAllFilmForFilmCard = async () => {
   try {

@@ -1,5 +1,5 @@
 import {doc, getDoc} from "firebase/firestore";
-import {auth, db} from "../../lib/firebase/Init";
+import {auth, db} from "../lib/firebase/Init";
 
 // lint
 // export default async function GetUserName(uid:string){

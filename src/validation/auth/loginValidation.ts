@@ -1,4 +1,4 @@
-import { LoginFormType } from "@/shared/types/LoginFormType";
+import { LoginFormType } from "@/types/auth/LoginFormType";
 
 // type LoginForm = {
 //     email: string;

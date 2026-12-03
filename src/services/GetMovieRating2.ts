@@ -1,5 +1,5 @@
 import { doc, getDoc} from "firebase/firestore";
-import { db } from "../../lib/firebase/Init";
+import { db } from "../lib/firebase/Init";
 
 export default async function GetMovieRating(movieId:string){
     const movieRef = doc(db, "movie-list", movieId);

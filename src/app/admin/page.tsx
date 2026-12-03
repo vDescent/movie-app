@@ -1,5 +1,5 @@
 "use client"
-import AdminPage from "@/features/admin/components/AdminPage"
+import AdminPage from "@/components/admin/AdminPage"
 
 export default function Admin() {
   return (

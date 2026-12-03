@@ -1,4 +1,4 @@
-import { RegisterFormType } from "@/shared/types/RegisterFormType";
+import { RegisterFormType } from "@/types/auth/RegisterFormType";
 
 // type RegisterForm = {
 //     name: string;

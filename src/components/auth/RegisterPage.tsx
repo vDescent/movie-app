@@ -3,7 +3,7 @@
 'use client';
 
 import LoadingSpinner from '@/shared/components/LoadingSpinner';
-import { useRegister } from '../../../features/auth/hooks/useRegister';
+import { useRegister } from '../../features/auth/hooks/useRegister';
 import { useRouter } from 'next/navigation';
 
 export default function RegisterPage() {

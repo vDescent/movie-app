@@ -2,9 +2,9 @@
 import {useEffect, useState} from 'react'
 import { db } from '@/lib/firebase/Init';
 import { setDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
-import ProtectedAdminRoute from '@/features/admin/ProtectedAdminRoute';
-import { MovieType } from '../types/MovieType';
-import { SearchMovieType } from '../types/SearchMovieType';
+import ProtectedAdminRoute from '@/utils/ProtectedAdminRoute';
+import { MovieType } from '../../types/admin/MovieType';
+import { SearchMovieType } from '../../types/admin/SearchMovieType';
 import Image from 'next/image';
 // CRD no update
 

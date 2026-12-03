@@ -1,5 +1,5 @@
 import { collection, getDocs, type DocumentData } from "firebase/firestore";
-import { db } from "../../lib/firebase/Init";
+import { db } from "../lib/firebase/Init";
 
 export default async function GetFilmCardData(){
     const movieRef = collection(db, "movie-list");
