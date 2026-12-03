@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react'
 import { db } from '@/lib/firebase/Init';
 import { setDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
-import ProtectedRoute from '@/shared/utils/ProtectedRoute';
+import ProtectedAdminRoute from '@/features/admin/ProtectedAdminRoute';
 import Image from 'next/image';
 // CRD no update
 
@@ -169,7 +169,7 @@ export default function AdminPage() {
 
 
   return (
-    <ProtectedRoute>
+    <ProtectedAdminRoute>
       <div>
         <h1 className='text-4xl'>Add Movie</h1>
         <h2>Search Movie You Want To Add: </h2>
@@ -223,6 +223,6 @@ export default function AdminPage() {
           ))}
         </div>
       </div>
-    </ProtectedRoute>
+    </ProtectedAdminRoute>
   )
 }
