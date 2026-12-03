@@ -1,5 +1,5 @@
-"use client"
-import React, {useEffect, useState} from 'react'
+"use client";
+import {useEffect, useState} from 'react'
 import { db } from '@/lib/firebase/Init';
 import { setDoc, collection, serverTimestamp, getDoc, doc, orderBy, onSnapshot,query, deleteDoc} from 'firebase/firestore';
 import ProtectedAdminRoute from '@/features/admin/ProtectedAdminRoute';
@@ -34,7 +34,7 @@ export default function AdminPage() {
     const timer = setTimeout(async () =>{
       try{
         const res = await fetch(`https://www.omdbapi.com/?apikey=${apiKey}&s=${keyword}`);
-  
+
         const data = await res.json();
   
         if(data.Response === "True"){
@@ -131,6 +131,7 @@ export default function AdminPage() {
   }
 
   const handleDeleteMovie = async (id : string) =>{
+    // custom popup
     const confirmDelete = window.confirm("Delete this movie ?");
 
     if(!confirmDelete) return;
